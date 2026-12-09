@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Your Cart</title>
+    <style>
+        body {
+            font-family: arial, sans-serif;
+            background-color: #e8e8e8;
+            padding: 20px;
+        }
+        h1 { text-align: center; }
+        table {
+             width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+        }
+        th {
+            background-color: #444;
+            color: white;
+            padding: 10px;
+            text-align: left;
+        }
+        td {
+            padding: 10px;
+            border-bottom: 1px solid #ccc;
+        }
+        img {
+            width: 75px;
+            height: 75px;
+            object-fit: cover;
+        }
+        .top {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .top a {
+            margin: 5px;
+            padding: 8px 18px;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            background-color: #2196F3;
+        }
+        .remove-btn {
+            padding: 6px 12px;
+            background-color: #e53935;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .checkout-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 30px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1em;
+            cursor: pointer;
+        }
+        .error {
+            color: red;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+<h1>Your Cart</h1>
+<div class="top">
+        <a href="/home">Home</a>
+</div>
+
+    <% if (typeof issues !== 'undefined' && issues.length > 0) { %>
+        <p class="error">Some Items Had Stock Issues And Were Adjusted:</p>
+        <% issues.forEach(i => { %>
+            <p class="error"><%= i.name %>: You Wanted <%= i.wanted %> But Only <%= i.available %> Left</p>
+        <% }) %>
+    <% } %>
+
+    <% if (cart.length === 0) { %>
+        <p style="text-align:center">Your Cart Is Empty</p>
+    <% } else { %>
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Remove</th>
+        </tr>
+        <% cart.forEach(item => { %>
+        <tr>
+            <td><img src="<%= item.image %>" alt="product"></td>
+            <td><%= item.name %></td>
+            <td>$<%= item.price.toFixed(2) %></td>
+            <td><%= item.qty %></td>
+            <td>
+                <form action="/cart/remove" method="POST">
+                    <input type="hidden" name="productId" value="<%= item.productId %>">
+                    <button class="remove-btn">Remove One</button>
+                </form>
+            </td>
+</tr>
+        <% }) %>
+    </table>
+    <form action="/checkout" method="POST">
+<button class="checkout-btn">Checkout</button>
+</form>
+    <% } %>
+</body>
+</html>

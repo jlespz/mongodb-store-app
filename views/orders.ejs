@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Past Orders</title>
+<style>
+        body {
+            font-family: arial, sans-serif;
+            background-color: #e8e8e8;
+            padding: 20px;
+        }
+        h1 { text-align: center; }
+        .top {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .top a {
+            margin: 5px;
+            padding: 8px 18px;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            background-color: #2196F3;
+        }
+        .order {
+            background-color: white;
+            margin-bottom: 20px;
+            padding: 15px;
+            border-radius: 6px;
+        }
+        .order h3 { margin: 0 0 10px 0; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th {
+            background-color: #444;
+            color: white;
+            padding: 8px;
+            text-align: left;
+        }
+        td {
+            padding: 8px;
+            border-bottom: 1px solid #ccc;
+            vertical-align: middle;
+        }
+        img {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+        }
+        select {
+            padding: 5px;
+            font-size: 0.9em;
+        }
+        .submit-btn {
+            padding: 5px 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+        .stars {
+            color: gold;
+            font-size: 1.1em;
+        }
+</style>
+</head>
+<body>
+    <h1>Past Orders</h1>
+ <div class="top">
+        <a href="/home">Home</a>
+</div>
+
+<% if (orders.length === 0) { %>
+<p style="text-align:center">No Orders Yet</p>
+ <% } else { %>
+<% orders.forEach(order => { %>
+<div class="order">
+<h3>Order ID: <%= order.orderId %></h3>
+    <p>Date: <%= new Date(order.date).toLocaleString() %></p>
+    <table>
+                 <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Price</th>
+                    <th>Qty</th>
+                    <th>Rating</th>
+                </tr>
+                <% order.items.forEach(item => { %>
+                <tr>
+                    <td><img src="<%= item.image %>" alt="product"></td>
+                    <td><%= item.name %></td>
+                    <td>$<%= item.price.toFixed(2) %></td>
+                    <td><%= item.qty %></td>
+                    <td>
+                        <% if (item.existingRating !== null) { %>
+                            <span class="stars">
+                        <% for (let i = 1; i <= 5; i++) { %>
+                        <% if (i <= item.existingRating) { %>★<% } else { %>☆<% } %>
+                        <% } %>
+                            </span>
+                            (<%= item.existingRating %>/5)
+                        <% } else { %>
+                            <form action="/review" method="POST" style="display:inline">
+                 <input type="hidden" name="productId" value="<%= item.productId %>">
+                <input type="hidden" name="orderId" value="<%= order.orderId %>">
+            <select name="rating" required>
+                <option value="">Pick A Rating</option>
+                 <option value="1">1 Star</option>
+                 <option value="2">2 Stars</option>
+                 <option value="3">3 Stars</option>
+                 <option value="4">4 Stars</option>
+                 <option value="5">5 Stars</option>
+             </select>
+    <button class="submit-btn" type="submit">Submit</button>
+</form>
+<% } %>
+</td>
+</tr>
+<% }) %>
+</table>
+</div>
+ <% }) %>
+<% } %>
+</body>
+</html>

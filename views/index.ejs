@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>My Store</title>
+    <style>
+        body {
+            font-family: arial, sans-serif;
+            text-align: center;
+            margin-top: 80px;
+            background-color: #e8e8e8;
+        }
+        h1 { font-size: 2em; }
+        p { color: #555; }
+        .btn {
+            display: inline-block;
+            margin: 8px;
+            padding: 10px 22px;
+            font-size: 1em;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            border: none;
+            cursor: pointer;
+        }
+        .green { background-color: #4CAF50; }
+        .blue { background-color: #2196F3; }
+        .orange { background-color: #FF9800; }
+        .red { background-color: #e53935; }
+        .purple { background-color: #9C27B0; }
+    </style>
+</head>
+<body>
+    <h1>My Store</h1>
+    <p>Hey <%= username %>, Welcome Back!</p>
+    <br>
+    <a href="/generate" class="btn green">Generate Products</a>
+    <a href="/products" class="btn blue">View Products</a>
+    <a href="/cart" class="btn orange">View Cart</a>
+    <a href="/orders" class="btn purple">Past Orders</a>
+    <a href="/logout" class="btn red">Logout</a>
+</body>
+</html>
